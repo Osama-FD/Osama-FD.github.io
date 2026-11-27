@@ -1195,6 +1195,42 @@ p {
 	}
 }
 
+.features-title {
+	margin: 2.5rem 0 1rem;
+	font-size: var(--fs-h3);
+}
+
+.project-features {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Each bullet is a small SMD pad */
+.project-features li {
+	position: relative;
+	padding-left: 1.5rem;
+}
+
+.project-features li + li {
+	margin-top: 0.75rem;
+}
+
+.project-features li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.6em;
+	width: 8px;
+	height: 6px;
+	border-radius: 1px;
+	background: var(--gold);
+}
+
+.project-features strong {
+	font-weight: 600;
+}
+
 .project-meta {
 	margin: 0;
 	padding-top: 1rem;

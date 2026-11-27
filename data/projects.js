@@ -17,6 +17,7 @@
  *   videos       video files, in display order
  *   poster       (optional) still frame shown on the first video before it plays
  *   badge        (optional) short highlight shown on the card, e.g. "Lecturer"
+ *   features     (optional) ["Label: detail", ...] bullet list under the description
  *   links        { github, demo, youtube }
  *
  * Migrated from the old hand-written pages (pcb.html, embedded.html, ...), with typos fixed.
@@ -52,6 +53,37 @@ window.CATEGORIES = {
 
 window.PROJECTS = [
   /* ---------- New projects (newest first) ---------- */
+  {
+    slug: "internet-controlled-rc-car",
+    title: "Internet-Controlled RC Car with Live Video & Two-Way Audio",
+    category: "embedded",
+    date: "2026-11",
+    featured: true,
+    summary: "A remote-controlled car drivable from anywhere in the world, successfully tested across international borders.",
+    description: [
+      "An end-to-end remote driving system built around an ESP32-S3. A control app streams live video and two-way audio from the car while sending real-time driving commands over the internet, letting an operator in one country drive a vehicle in another with no local network between them.",
+      "The car's microcontroller handles a DC drive motor, an MG996R steering servo, and two stepper motors for camera pan/tilt. Commands travel from the remote app, through a self-hosted relay server, to an on-board Android phone, which bridges them to the ESP32-S3 over a wired USB link."
+    ],
+    features: [
+      "Custom binary protocol: 6-byte packets over native USB CDC with XOR checksum validation and a 500 ms failsafe that halts all motors if the link drops.",
+      "Motor control firmware: PWM speed control via an MC33886 H-bridge, proportional servo steering, and non-blocking stepper sequencing for camera aiming, all running concurrently.",
+      "Patched USB-serial layer: registered the ESP32-S3's native CDC vendor/product ID (0x303A / 0x1001) in the Android USB-serial driver table, which the library didn't support out of the box.",
+      "Self-hosted relay infrastructure: Node.js WebSocket server on an Ubuntu VPS behind Nginx with SSL, handling both command relay and WebRTC signaling.",
+      "Real-time media: peer-to-peer WebRTC carrying live camera video and bidirectional voice between operator and vehicle.",
+      "Analog steering UI: a rotary on-screen steering wheel with proportional servo mapping and spring-back to center, plus press-and-hold throttle and camera controls with simultaneous multi-touch."
+    ],
+    tags: ["ESP32-S3", "C++ / Arduino (PlatformIO)", "React Native", "Expo Dev Client", "WebRTC", "Node.js", "WebSocket", "Nginx", "Android USB Serial (CDC)"],
+    cover: "images/projects/internet-controlled-rc-car/01.jpg",
+    gallery: [
+      "images/projects/internet-controlled-rc-car/01.jpg",
+      "images/projects/internet-controlled-rc-car/02.jpg",
+      "images/projects/internet-controlled-rc-car/03.jpg",
+      "images/projects/internet-controlled-rc-car/04.jpg"
+    ],
+    videos: ["videos/internet-controlled-rc-car/drive-test.mp4"],
+    poster: "images/projects/internet-controlled-rc-car/poster.jpg",
+    links: { github: "", demo: "", youtube: "" }
+  },
   {
     slug: "smart-desk-remote-home-automation",
     title: "Smart Desk – Remote Home Automation",
@@ -120,7 +152,7 @@ window.PROJECTS = [
     category: "embedded",
     alsoIn: ["pcb", "solidworks"],
     date: "",
-    featured: true,
+    featured: false,
     summary: "ESP32-S3 remote-controlled car: custom PCBs, wireless control, 3D-printed and laser-cut parts.",
     description: [
       "Developed a PCB-based robotic car powered by ESP32. The project involved custom PCB design using EasyEDA, integration of motor drivers, and implementation of wireless control. Additionally, I designed both 2D and 3D mechanical parts, and fabricated the chassis using laser cutting to achieve a precise and durable structure.",

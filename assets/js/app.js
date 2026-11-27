@@ -489,8 +489,19 @@
       meta.appendChild(el("dd", {}, [el("div", { className: "project-links" }, linkButtons)]));
     }
 
+    var text = el("div", {}, project.description.map(function (para) { return el("p", { text: para }); }));
+    if (project.features && project.features.length) {
+      text.appendChild(el("h2", { className: "features-title", text: "Key features" }));
+      text.appendChild(el("ul", { className: "project-features" }, project.features.map(function (item) {
+        // "Label: detail" -> bold label, then the detail
+        var cut = item.indexOf(": ");
+        if (cut < 1 || cut > 60) return el("li", { text: item });
+        return el("li", {}, [el("strong", { text: item.slice(0, cut + 1) }), " " + item.slice(cut + 2)]);
+      })));
+    }
+
     root.appendChild(el("div", { className: "project-body" }, [
-      el("div", {}, project.description.map(function (text) { return el("p", { text: text }); })),
+      text,
       el("aside", { "aria-label": "Project details" }, [meta])
     ]));
 
