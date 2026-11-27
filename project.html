@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- One template for every project: project.html?slug=<slug> (data in data/projects.js) -->
+<html lang="en" data-theme="dark">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Project | Osama Dweedar</title>
+	<!-- Defaults; app.js swaps in the open project's title, summary and cover -->
+	<meta name="description" content="A project by Osama Dweedar, Electronics &amp; BMS Engineer: PCB design, embedded systems and mechanical CAD." />
+	<meta name="theme-color" content="#0F1D24" />
+	<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+	<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+	<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="Osama Dweedar" />
+	<meta property="og:url" content="https://osama-fd.github.io/project.html" />
+	<meta property="og:title" content="Project | Osama Dweedar" />
+	<meta property="og:description" content="A project by Osama Dweedar, Electronics &amp; BMS Engineer: PCB design, embedded systems and mechanical CAD." />
+	<meta property="og:image" content="https://osama-fd.github.io/images/site/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Osama Dweedar, Electronics &amp; BMS Engineer" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Project | Osama Dweedar" />
+	<meta name="twitter:description" content="A project by Osama Dweedar, Electronics &amp; BMS Engineer: PCB design, embedded systems and mechanical CAD." />
+	<meta name="twitter:image" content="https://osama-fd.github.io/images/site/og-image.png" />
+	<link rel="stylesheet" href="assets/css/style.css" />
+	<script>
+		try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+	</script>
+</head>
+
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<header class="site-header">
+		<div class="container">
+			<a class="brand" href="index.html">Osama Dweedar</a>
+			<nav class="site-nav" id="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="index.html#about">About</a></li>
+					<li><a href="index.html#skills">Skills</a></li>
+					<li><a href="index.html#projects" aria-current="true">Projects</a></li>
+					<li><a href="index.html#app">App</a></li>
+					<li><a href="index.html#experience">Experience</a></li>
+					<li><a href="index.html#contact">Contact</a></li>
+				</ul>
+			</nav>
+			<button class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode">
+				<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+				<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+			</button>
+			<button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+			</button>
+		</div>
+	</header>
+
+	<!-- Filled by assets/js/app.js -->
+	<main id="main">
+		<div class="container" id="project-detail">
+			<noscript><p class="not-found">Turn on JavaScript to see this project.</p></noscript>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p>© 2026 Osama Dweedar</p>
+			<p><a href="index.html#contact">Contact</a></p>
+		</div>
+	</footer>
+
+	<script src="data/projects.js"></script>
+	<script src="assets/js/app.js"></script>
+</body>
+
+</html>
