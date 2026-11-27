@@ -33,6 +33,14 @@
     return "project.html?slug=" + encodeURIComponent(project.slug);
   }
 
+  // "2026-09" -> "Sep 2026"; anything else is shown as written
+  function formatDate(value) {
+    var m = /^(\d{4})-(\d{2})$/.exec(value);
+    if (!m) return value;
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return (months[+m[2] - 1] || m[2]) + " " + m[1];
+  }
+
   function categoryLabel(key) {
     return CATEGORIES[key] ? CATEGORIES[key].label : key;
   }
@@ -429,11 +437,17 @@
       });
       var gallery = el("ul", { className: project.gallery.length === 1 ? "gallery is-single" : "gallery" });
       project.gallery.forEach(function (src, i) {
-        var button = el("button", { type: "button", "aria-label": "Open image " + (i + 1) + " of " + project.gallery.length }, [
-          el("img", { src: src, alt: items[i].alt, loading: i === 0 ? "eager" : "lazy", decoding: "async" })
-        ]);
+        var img = el("img", { src: src, alt: items[i].alt, loading: i === 0 ? "eager" : "lazy", decoding: "async" });
+        var button = el("button", { type: "button", "aria-label": "Open image " + (i + 1) + " of " + project.gallery.length }, [img]);
+        var item = el("li", {}, [button]);
+        // Panoramic shots (wider than 2:1) are shown whole instead of cropped to a square
+        function markWide() {
+          if (img.naturalHeight && img.naturalWidth / img.naturalHeight > 2) item.classList.add("is-wide");
+        }
+        img.addEventListener("load", markWide);
+        markWide();
         button.addEventListener("click", function () { openLightbox(items, i); });
-        gallery.appendChild(el("li", {}, [button]));
+        gallery.appendChild(item);
       });
       root.appendChild(gallery);
     }
@@ -459,7 +473,7 @@
     meta.appendChild(el("dd", { text: cats }));
     if (project.date) {
       meta.appendChild(el("dt", { text: "Date" }));
-      meta.appendChild(el("dd", { text: project.date }));
+      meta.appendChild(el("dd", { text: formatDate(project.date) }));
     }
     if (project.tags.length) {
       meta.appendChild(el("dt", { text: "Built with" }));

@@ -51,6 +51,32 @@ window.CATEGORIES = {
 };
 
 window.PROJECTS = [
+  /* ---------- New projects (newest first) ---------- */
+  {
+    slug: "smart-desk-remote-home-automation",
+    title: "Smart Desk – Remote Home Automation",
+    category: "embedded",
+    alsoIn: ["pcb"],
+    date: "2026-09",
+    featured: false,
+    summary: "Work in progress: ESP32-S3 and MQTT on a home server to control my desk lights, RGB strip, 3D printer and PC remotely.",
+    description: [
+      "The goal is to control my desk setup from anywhere: the desk lights through relays, an RGB strip through MOSFET PWM, my 3D printer through OctoPrint, USB cameras that turn on only when needed, and my PC through Wake-on-LAN.",
+      "Instead of buying a Raspberry Pi, I turned an old Lenovo laptop into a 24/7 home server. It runs Ubuntu Server 24.04, is managed over SSH only, and hosts the Mosquitto MQTT broker and OctoPrint.",
+      "The ESP32-S3 firmware lets me add new GPIO devices (a relay, an RGB strip, a motor) from the Flutter app. Their settings are stored in NVS, so a new device doesn't need a reflash.",
+      "I'm building it local-first. Everything was tested on a breadboard on my home network, and the next step is moving the broker to the cloud. The custom PCB in the images comes last.",
+      "Lesson learned: the ESP32 kept resetting from brownouts whenever Wi-Fi turned on, so I added a bulk capacitor on its supply."
+    ],
+    tags: ["ESP32-S3", "MQTT", "Mosquitto", "Ubuntu Server", "OctoPrint", "Flutter", "IoT"],
+    cover: "images/projects/smart-desk-remote-home-automation/01.jpg",
+    gallery: [
+      "images/projects/smart-desk-remote-home-automation/01.jpg",
+      "images/projects/smart-desk-remote-home-automation/02.jpg"
+    ],
+    videos: [],
+    links: { github: "", demo: "", youtube: "" }
+  },
+
   /* ---------- PCB (from pcb.html) ---------- */
   {
     slug: "graduation-book-cover",

@@ -1151,6 +1151,11 @@ p {
 	object-fit: cover;
 }
 
+/* Set by app.js for images wider than 2:1: show the whole image on the board color */
+.gallery .is-wide img {
+	object-fit: contain;
+}
+
 .gallery.is-single img {
 	aspect-ratio: auto;
 	max-height: 72vh;
