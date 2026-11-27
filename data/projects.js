@@ -108,6 +108,34 @@ window.PROJECTS = [
     videos: [],
     links: { github: "", demo: "", youtube: "" }
   },
+  {
+    slug: "battery-spot-welder",
+    title: "Battery Spot Welder with Custom 555 Timer PCB",
+    category: "hardware",
+    alsoIn: ["pcb"],
+    date: "2025",
+    featured: true,
+    summary: "A spot welder for battery tabs, built from a microwave oven transformer, with a custom NE555 timer PCB to control the weld pulse.",
+    description: [
+      "A spot welder for joining nickel strips to battery cells, built around a repurposed microwave oven transformer. The secondary was rewound for high current at low voltage, and the weld pulse is switched by a custom timer board I designed.",
+      "Instead of a microcontroller, the board uses an NE555 timer in monostable mode to keep the cost low. Two potentiometers (100k and 10k) set the pulse length, giving coarse and fine adjustment of the weld time."
+    ],
+    features: [
+      "NE555 monostable timer: sets the weld pulse length with no firmware, at a lower cost than a microcontroller.",
+      "Coarse and fine time control: 100k and 10k potentiometers in the timing network.",
+      "Relay output stage: a 2N2222 transistor drives a 5 V relay (Songle SRD-05VDC-SL-C) with a flyback diode, and NO/NC screw terminals.",
+      "Custom 2-layer PCB: DC barrel-jack input, on/off switch, mounting holes and clear silkscreen labels."
+    ],
+    tags: ["NE555", "2N2222", "Relay", "PCB Design", "Power Electronics", "Microwave Oven Transformer"],
+    cover: "images/projects/battery-spot-welder/01.jpg",
+    gallery: [
+      "images/projects/battery-spot-welder/01.jpg",
+      "images/projects/battery-spot-welder/02.jpg",
+      "images/projects/battery-spot-welder/03.jpg"
+    ],
+    videos: [],
+    links: { github: "", demo: "", youtube: "" }
+  },
 
   /* ---------- PCB (from pcb.html) ---------- */
   {
@@ -293,7 +321,7 @@ window.PROJECTS = [
     title: "House Bell",
     category: "hardware",
     date: "",
-    featured: true,
+    featured: false,
     summary: "Client house bell with four buttons (three tones + light), built in hardware because it was cheaper than a controller.",
     description: [
       "During my training period, a client requested a product that does the following:",
