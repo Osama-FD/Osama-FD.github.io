@@ -15,7 +15,8 @@
  *   cover        image for the card ("" = use the first video frame)
  *   gallery      images, in display order
  *   videos       video files, in display order
- *   poster       (optional) still frame shown on the first video before it plays
+ *   poster       (optional) still frame shown on the first video before it plays,
+ *                or a list with one frame per video, in the same order as `videos`
  *   badge        (optional) short highlight shown on the card, e.g. "Lecturer"
  *   features     (optional) ["Label: detail", ...] bullet list under the description
  *   links        { github, demo, youtube }
@@ -109,12 +110,51 @@ window.PROJECTS = [
     links: { github: "", demo: "", youtube: "" }
   },
   {
+    slug: "led-matrix-12x12",
+    title: "12×12 RGB LED Matrix Display",
+    category: "embedded",
+    alsoIn: ["solidworks"],
+    date: "2026-07",
+    featured: true,
+    summary: "A desk-sized 12×12 RGB pixel display on an ESP32, controlled over Wi-Fi from my Flutter app for Android and Windows.",
+    description: [
+      "A programmable pixel screen for the desk: 144 individually addressable WS2812B LEDs driven by an ESP32, in a custom 3D-printed frame with a black pixel grid and a white diffuser for clean, square pixels.",
+      "I control it over Wi-Fi from a cross-platform Flutter app for Android and Windows. It also has a standalone mode, so the panel keeps running with the phone off."
+    ],
+    features: [
+      "Pixel art: draw on the 12×12 grid by hand in the app.",
+      "Scrolling text: messages that scroll in any direction.",
+      "Clock: shows the time on the panel.",
+      "Effects gallery: a set of animated effects to play on the panel.",
+      "Images and GIFs: turned into looping pixel animations.",
+      "Standalone mode: effects, text and the clock run directly on the ESP32 with its own NTP time, so nothing else needs to stay on.",
+      "Streaming protocol: a custom WebSocket protocol between the Flutter app and the ESP32 + FastLED firmware.",
+      "Enclosure: designed in SolidWorks and 3D-printed, with the pixel grid and diffuser as separate parts."
+    ],
+    tags: ["ESP32", "FastLED", "WS2812B", "WebSocket", "Flutter", "Android", "Windows", "SolidWorks", "3D Printing"],
+    cover: "images/projects/led-matrix-12x12/01.jpg",
+    gallery: [
+      "images/projects/led-matrix-12x12/01.jpg",
+      "images/projects/led-matrix-12x12/02.jpg",
+      "images/projects/led-matrix-12x12/03.jpg"
+    ],
+    videos: [
+      "videos/led-matrix-12x12/app-control.mp4",
+      "videos/led-matrix-12x12/build.mp4"
+    ],
+    poster: [
+      "images/projects/led-matrix-12x12/poster-1.jpg",
+      "images/projects/led-matrix-12x12/poster-2.jpg"
+    ],
+    links: { github: "", demo: "", youtube: "" }
+  },
+  {
     slug: "battery-spot-welder",
     title: "Battery Spot Welder with Custom 555 Timer PCB",
     category: "hardware",
     alsoIn: ["pcb"],
     date: "2025",
-    featured: true,
+    featured: false,
     summary: "A spot welder for battery tabs, built from a microwave oven transformer, with a custom NE555 timer PCB to control the weld pulse.",
     description: [
       "A spot welder for joining nickel strips to battery cells, built around a repurposed microwave oven transformer. The secondary was rewound for high current at low voltage, and the weld pulse is switched by a custom timer board I designed.",

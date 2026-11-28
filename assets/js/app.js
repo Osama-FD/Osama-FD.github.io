@@ -452,12 +452,14 @@
       root.appendChild(gallery);
     }
 
-    // Videos. Poster: the project's own `poster`, or a cover that isn't in the gallery
-    // (projects without photos use a frame from the video as their cover).
+    // Videos. Posters: the project's own `poster` (one path for the first video, or a list with one
+    // per video), else a cover that isn't in the gallery (projects without photos use a frame from
+    // the video as their cover).
     if (project.videos.length) {
-      var poster = project.poster || (project.cover && project.gallery.indexOf(project.cover) === -1 ? project.cover : null);
+      var posters = Array.isArray(project.poster) ? project.poster
+        : [project.poster || (project.cover && project.gallery.indexOf(project.cover) === -1 ? project.cover : null)];
       root.appendChild(el("div", { className: "videos" }, project.videos.map(function (src, i) {
-        var video = el("video", { src: src, controls: "", preload: "none", playsinline: "", poster: i === 0 ? poster : null },
+        var video = el("video", { src: src, controls: "", preload: "none", playsinline: "", poster: posters[i] || null },
           ["Your browser can't play this video. ", el("a", { href: src, text: "Download it" })]);
         video.addEventListener("loadedmetadata", function () {
           if (video.videoWidth) video.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
