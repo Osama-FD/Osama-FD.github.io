@@ -672,6 +672,7 @@ p {
 }
 
 .projects-head {
+	scroll-margin-top: calc(var(--header-h) + 16px);
 	display: flex;
 	flex-wrap: wrap;
 	align-items: end;
@@ -728,6 +729,67 @@ p {
 .project-grid {
 	display: grid;
 	gap: 40px 24px;
+}
+
+/* "All" view: one block per field, each with its own grid */
+.project-grid.is-grouped {
+	display: block;
+}
+
+.project-group + .project-group {
+	margin-top: 72px;
+}
+
+.group-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--rule);
+}
+
+.group-head h3 {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+}
+
+.group-count,
+.group-more {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 1.35rem;
+	border: 1.5px solid var(--rule-strong);
+	border-radius: 8px;
+	color: var(--silk);
+	font: inherit;
+	font-size: 1.05rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.group-more {
+	border-color: var(--gold);
+	background: transparent;
+	color: var(--gold-ink);
+	cursor: pointer;
+}
+
+.group-more:hover {
+	background: var(--gold);
+	color: var(--on-gold);
+}
+
+.group-note {
+	max-width: 60ch;
+	margin: 0.5rem 0 2rem calc(7px + 0.75rem);
+	color: var(--silk-dim);
 }
 
 @media (min-width: 600px) {

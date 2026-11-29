@@ -27,22 +27,22 @@
 window.CATEGORIES = {
   pcb: {
     label: "PCB Design",
-    description: "Multilayer PCB designer with experience in Altium, Proteus and Eagle. I can design a PCB in any shape taken from SolidWorks.",
+    description: "Multilayer boards in Altium, Proteus and Eagle, including custom outlines taken from SolidWorks models.",
     cover: "images/categories/pcb.jpg"
   },
   embedded: {
     label: "Embedded & IoT",
-    description: "Expert in Arduino and IoT projects. I have done many projects and courses, and these are some of them.",
+    description: "Firmware and connected devices on ESP32 and Arduino, from sensors and motors to phone apps.",
     cover: "images/projects/nrf-rc-car/02.jpg"
   },
   hardware: {
     label: "Hardware",
-    description: "Hardware and firmware circuit design and integration.",
+    description: "Circuits built from timers, logic and relays, often simpler and cheaper than a microcontroller.",
     cover: "images/projects/house-bell/02.jpg"
   },
   solidworks: {
     label: "SolidWorks",
-    description: "2D and 3D designer for 3D printing or CNC machines.",
+    description: "2D and 3D parts in SolidWorks for 3D printing and laser CNC cutting.",
     cover: "images/categories/solidworks.jpg"
   },
   achievements: {
@@ -499,6 +499,57 @@ window.PROJECTS = [
     tags: ["Electronics Engineering", "Yarmouk University"],
     cover: "images/projects/bachelor-electronics-engineering/01.jpg",
     gallery: ["images/projects/bachelor-electronics-engineering/01.jpg"],
+    videos: [],
+    links: { github: "", demo: "", youtube: "" }
+  },
+  {
+    slug: "iot-advanced-track-2026",
+    title: "IoT Advanced Track",
+    category: "achievements",
+    date: "2026",
+    featured: false,
+    summary: "132 training hours building ESP32 IoT systems, ROBOTNA Fellowship (GIG | Innovation Nation).",
+    description: [
+      "Completed 132 training hours in the IoT Advanced Track of the ROBOTNA Fellowship Program, under the GIG | Innovation Nation program, in 2026.",
+      "The track covered advanced IoT solutions on ESP32 microcontrollers: real-world system design, sensor integration and connected devices. We built practical projects that linked ESP32 devices to the Blynk platform for remote monitoring, control and automation from a mobile app."
+    ],
+    tags: ["IoT", "ESP32", "Blynk", "ROBOTNA"],
+    cover: "images/projects/iot-advanced-track-2026/01.jpg",
+    gallery: ["images/projects/iot-advanced-track-2026/01.jpg"],
+    videos: [],
+    links: { github: "", demo: "", youtube: "" }
+  },
+  {
+    slug: "rfo-2025-judge",
+    title: "Robot Football Olympics 2025",
+    category: "achievements",
+    date: "2025-12",
+    featured: false,
+    badge: "Judge",
+    summary: "Accredited member of the judging panel at the Robot Football Olympics 2025, Dead Sea, Jordan.",
+    description: [
+      "Served on the judging panel of the Robot Football Olympics (RFO) 2025, held on December 5–6, 2025 at the Dead Sea, Jordan, and was accredited as a certified member of the RFO 2025 judging panel.",
+      "The role covered evaluating the competing teams fairly and keeping the competition to a high standard."
+    ],
+    tags: ["Robotics", "Competition", "Judging"],
+    cover: "images/projects/rfo-2025-judge/01.jpg",
+    gallery: ["images/projects/rfo-2025-judge/01.jpg"],
+    videos: [],
+    links: { github: "", demo: "", youtube: "" }
+  },
+  {
+    slug: "solidworks-course-2025",
+    title: "SolidWorks Course",
+    category: "achievements",
+    date: "2025-09",
+    featured: false,
+    summary: "30-hour SolidWorks program, The Hope International Company (July–September 2025).",
+    description: [
+      "Completed a 30-hour SolidWorks program at The Hope International Company, from July 10 to September 12, 2025 (certificate no. 174584021312, issued September 15, 2025)."
+    ],
+    tags: ["SolidWorks", "Mechanical CAD"],
+    cover: "images/projects/solidworks-course-2025/01.jpg",
+    gallery: ["images/projects/solidworks-course-2025/01.jpg"],
     videos: [],
     links: { github: "", demo: "", youtube: "" }
   },

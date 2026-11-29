@@ -302,9 +302,49 @@
       if (note) note.textContent = key ? CATEGORIES[key].description : "";
 
       grid.innerHTML = "";
-      WORK.filter(function (p) { return !key || inCategory(p, key); }).forEach(function (p) {
-        grid.appendChild(card(p, false));
+      grid.classList.toggle("is-grouped", !key);
+      if (key) {
+        newestFirst(WORK.filter(function (p) { return inCategory(p, key); })).forEach(function (p) {
+          grid.appendChild(card(p, false));
+        });
+        return;
+      }
+
+      // "All": one block per field, each project once under its main category
+      keys.slice(1).forEach(function (k) {
+        var items = newestFirst(WORK.filter(function (p) { return p.category === k; }));
+        if (!items.length) return;
+        // The filter also counts projects listed here through `alsoIn`; offer those instead of a bare count
+        var total = WORK.filter(function (p) { return inCategory(p, k); }).length;
+        var side = el("span", { className: "group-count", text: items.length + (items.length === 1 ? " project" : " projects") });
+        if (total > items.length) {
+          side = el("button", { type: "button", className: "group-more", text: "See all " + total,
+            "aria-label": "See all " + total + " " + categoryLabel(k) + " projects" });
+          side.addEventListener("click", function () {
+            apply(k);
+            history.replaceState(null, "", "#" + k);
+            scrollToId("all-projects");
+          });
+        }
+        grid.appendChild(el("section", { className: "project-group", "aria-labelledby": "group-" + k }, [
+          el("div", { className: "group-head" }, [
+            el("h3", { id: "group-" + k }, [el("span", { className: "led", "aria-hidden": "true" }), categoryLabel(k)]),
+            side
+          ]),
+          el("p", { className: "group-note", text: CATEGORIES[k].description }),
+          el("div", { className: "project-grid" }, items.map(function (p) { return card(p, false); }))
+        ]));
       });
+    }
+
+    // Dated projects first, newest to oldest ("2026-11" > "2026-07" > "2025");
+    // undated ones keep their order from data/projects.js
+    function newestFirst(list) {
+      return list.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
+        var da = a.p.date || "", db = b.p.date || "";
+        if (da !== db) return da && db ? (da < db ? 1 : -1) : (da ? -1 : 1);
+        return a.i - b.i;
+      }).map(function (x) { return x.p; });
     }
 
     function scrollToId(id) {
